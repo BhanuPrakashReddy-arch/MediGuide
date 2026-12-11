@@ -1,0 +1,306 @@
+[
+  {
+    "category": "cardiac",
+    "label": "Heart and chest symptoms",
+    "triggerTerms": ["left chest pain", "chest pain", "chest discomfort", "chest pressure", "heart pain", "heart attack", "palpitation", "tight chest"],
+    "questions": [
+      { "id": "pain_severity", "prompt": "How strong is the pain from 1 to 10?", "type": "number" },
+      { "id": "pain_quality", "prompt": "Does it feel sharp, dull, burning, or like pressure?", "type": "single", "options": ["Sharp", "Dull", "Burning", "Pressure", "Not sure"] },
+      { "id": "radiating_pain", "prompt": "Does the pain spread to your arm or shoulder?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "jaw_pain", "prompt": "Do you have jaw or back pain with it?", "type": "single", "options": ["No", "Jaw", "Back", "Both"] },
+      { "id": "breathing_difficulty", "prompt": "Are you having difficulty breathing?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "sweating", "prompt": "Do you have unusual sweating, nausea, or faintness?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "smoking", "prompt": "Do you smoke or have a history of smoking?", "type": "single", "options": ["No", "Yes", "Prefer not to say"] },
+      { "id": "blood_pressure", "prompt": "Have you been diagnosed with high blood pressure?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "diabetes", "prompt": "Do you have diabetes?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "heart_history", "prompt": "Any history of heart disease?", "type": "single", "options": ["No", "Yes", "Not sure"] }
+    ],
+    "redFlagQuestionIds": ["breathing_difficulty", "sweating"],
+    "yellowFlagQuestionIds": ["radiating_pain", "jaw_pain", "blood_pressure", "diabetes", "heart_history"],
+    "possibleConditions": ["Muscle or chest-wall causes", "Digestive causes", "Heart or lung causes"],
+    "homeCare": ["Stop strenuous activity and rest while arranging an appropriate assessment."],
+    "warningSigns": ["Severe or worsening chest pain", "Difficulty breathing", "Fainting or sudden weakness"],
+    "recommendedSpecialist": "Cardiologist",
+    "recommendedDepartment": "Cardiology",
+    "medicineEducation": ["Do not start a medicine for chest pain based on this check-in; seek professional assessment."]
+  },
+  {
+    "category": "neurological",
+    "label": "Headache and neurological symptoms",
+    "triggerTerms": ["headache", "migraine", "stroke symptoms", "face droop", "numbness", "sudden weakness", "seizure"],
+    "questions": [
+      { "id": "pain_location", "prompt": "Where is the pain strongest?", "type": "single", "options": ["Front", "One side", "Back of head", "All over"] },
+      { "id": "pain_severity", "prompt": "How strong is the pain from 1 to 10?", "type": "number" },
+      { "id": "fever", "prompt": "Do you also have a fever?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "vomiting", "prompt": "Have you been vomiting?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "blurred_vision", "prompt": "Any blurred vision or new vision loss?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "head_injury", "prompt": "Did this begin after a head injury?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "neck_stiffness", "prompt": "Is your neck unusually stiff?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "sudden_onset", "prompt": "Did the headache reach its worst intensity suddenly?", "type": "single", "options": ["No", "Yes"] }
+    ],
+    "redFlagQuestionIds": ["blurred_vision", "head_injury", "sudden_onset"],
+    "yellowFlagQuestionIds": ["vomiting", "neck_stiffness"],
+    "possibleConditions": ["Tension-related headache", "Migraine", "Dehydration or illness"],
+    "homeCare": ["Rest in a quiet environment and drink fluids if you can."],
+    "warningSigns": ["Sudden severe headache", "New weakness, confusion, or vision loss", "Headache after an injury"],
+    "recommendedSpecialist": "Neurologist",
+    "recommendedDepartment": "Neurology",
+    "medicineEducation": ["A pharmacist can explain general non-prescription options and their warnings; suitability varies by person."]
+  },
+  {
+    "category": "fever",
+    "label": "Fever and infection-like symptoms",
+    "triggerTerms": ["fever", "high temperature", "chills", "temperature"],
+    "questions": [
+      { "id": "temperature", "prompt": "What temperature did you measure, and how did you measure it?", "type": "text" },
+      { "id": "duration", "prompt": "How many days have you had the fever?", "type": "number" },
+      { "id": "body_pain", "prompt": "Do you have body aches or chills?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "cold_symptoms", "prompt": "Do you have cold symptoms?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "cough", "prompt": "Do you have a cough?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "vomiting", "prompt": "Have you been vomiting or unable to keep fluids down?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "travel_history", "prompt": "Have you travelled recently or been around someone who is unwell?", "type": "single", "options": ["No", "Recent travel", "Close contact", "Both"] },
+      { "id": "medical_conditions", "prompt": "Do you have a long-term medical condition or reduced immunity?", "type": "single", "options": ["No", "Yes", "Not sure"] }
+    ],
+    "redFlagQuestionIds": ["vomiting"],
+    "yellowFlagQuestionIds": ["duration", "medical_conditions"],
+    "possibleConditions": ["Viral illness", "Other infection", "Non-infectious causes of fever"],
+    "homeCare": ["Rest and drink fluids as appropriate.", "Monitor temperature and changes in symptoms."],
+    "warningSigns": ["Difficulty breathing", "Confusion or fainting", "Inability to keep fluids down", "Persistent or worsening fever"],
+    "recommendedSpecialist": "General physician",
+    "recommendedDepartment": "General medicine",
+    "medicineEducation": ["Read product labels carefully and consult a pharmacist or clinician before using fever medicines."]
+  },
+  {
+    "category": "gastrointestinal",
+    "label": "Stomach and digestive symptoms",
+    "triggerTerms": ["stomach pain", "abdominal pain", "belly pain", "diarrhea", "loose motion", "constipation", "vomiting", "nausea"],
+    "questions": [
+      { "id": "pain_location", "prompt": "Where is the discomfort strongest?", "type": "single", "options": ["Upper", "Lower", "Left", "Right", "Center", "All over"] },
+      { "id": "after_eating", "prompt": "Does it change after eating?", "type": "single", "options": ["No", "Worse", "Better", "Not sure"] },
+      { "id": "vomiting", "prompt": "Have you been vomiting?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "diarrhea", "prompt": "Do you have loose stools or diarrhea?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "constipation", "prompt": "Are you constipated?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "blood_in_stool", "prompt": "Have you noticed blood in vomit or stool?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "pregnancy_possible", "prompt": "Could you be pregnant? (if applicable)", "type": "single", "options": ["No", "Yes", "Not applicable", "Prefer not to say"] }
+    ],
+    "redFlagQuestionIds": ["blood_in_stool"],
+    "yellowFlagQuestionIds": ["vomiting", "pregnancy_possible"],
+    "possibleConditions": ["Digestive upset", "Infection", "Other abdominal causes"],
+    "homeCare": ["Take small sips of fluids if tolerated.", "Choose gentle foods if eating feels comfortable."],
+    "warningSigns": ["Severe or worsening abdominal pain", "Blood in vomit or stool", "Repeated vomiting or faintness"],
+    "recommendedSpecialist": "Gastroenterologist",
+    "recommendedDepartment": "Gastroenterology",
+    "medicineEducation": ["Ask a pharmacist before using products for stomach symptoms, especially during pregnancy or with other conditions."]
+  },
+  {
+    "category": "respiratory",
+    "label": "Breathing, cough, and cold symptoms",
+    "triggerTerms": ["difficulty breathing", "shortness of breath", "breathless", "asthma", "cough", "cold", "sore throat", "flu"],
+    "questions": [
+      { "id": "breathing_difficulty", "prompt": "Are you having difficulty breathing right now?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "onset", "prompt": "When did this begin?", "type": "text" },
+      { "id": "fever", "prompt": "Do you have a fever?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "chest_pain", "prompt": "Any chest pain or pressure?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "worsening", "prompt": "Are symptoms getting worse?", "type": "single", "options": ["No", "About the same", "Yes"] }
+    ],
+    "redFlagQuestionIds": ["breathing_difficulty", "chest_pain"],
+    "yellowFlagQuestionIds": ["fever", "worsening"],
+    "possibleConditions": ["Respiratory infection", "Allergy or irritation", "Other airway causes"],
+    "homeCare": ["Avoid smoke and other irritants.", "Rest and drink fluids if appropriate."],
+    "warningSigns": ["Difficulty breathing", "Blue lips or face", "Severe chest pain or confusion"],
+    "recommendedSpecialist": "Pulmonologist",
+    "recommendedDepartment": "Respiratory medicine",
+    "medicineEducation": ["A pharmacist can explain the risks and uses of non-prescription cold products; combination products may share ingredients."]
+  },
+  {
+    "category": "musculoskeletal",
+    "label": "Back, neck, joint, and bone symptoms",
+    "triggerTerms": ["back pain", "lower back", "neck pain", "joint pain", "bone pain", "fracture", "sprain", "body pain"],
+    "questions": [
+      { "id": "pain_location", "prompt": "Where is the pain located?", "type": "text" },
+      { "id": "injury", "prompt": "Did this start after a fall or injury?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "pain_severity", "prompt": "How strong is the pain from 1 to 10?", "type": "number" },
+      { "id": "weakness_numbness", "prompt": "Any new weakness or numbness?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "bladder_bowel", "prompt": "Any new loss of bladder or bowel control?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "movement", "prompt": "Does movement change the pain?", "type": "single", "options": ["No", "Better", "Worse"] }
+    ],
+    "redFlagQuestionIds": ["weakness_numbness", "bladder_bowel"],
+    "yellowFlagQuestionIds": ["injury", "pain_severity"],
+    "possibleConditions": ["Muscle or joint strain", "Injury-related causes", "Other musculoskeletal causes"],
+    "homeCare": ["Avoid activities that clearly worsen pain and keep within comfortable movement."],
+    "warningSigns": ["New weakness or numbness", "Loss of bladder or bowel control", "Major injury or inability to move"],
+    "recommendedSpecialist": "Orthopedic specialist",
+    "recommendedDepartment": "Orthopedics",
+    "medicineEducation": ["Ask a pharmacist or clinician before using pain-relief products, particularly after injury or with other health conditions."]
+  },
+  {
+    "category": "skin_allergy",
+    "label": "Skin, rash, and allergy symptoms",
+    "triggerTerms": ["skin allergy", "allergy", "allergic reaction", "rash", "hives", "itching", "burn", "skin problem"],
+    "questions": [
+      { "id": "breathing_difficulty", "prompt": "Any trouble breathing or swelling of the face or throat?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "rash_spreading", "prompt": "Is the rash spreading quickly or affecting a large area?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "new_medicine", "prompt": "Did this begin after a new medicine or product?", "type": "single", "options": ["No", "New medicine", "New product", "Not sure"] },
+      { "id": "fever", "prompt": "Do you also have a fever?", "type": "single", "options": ["No", "Yes", "Not sure"] }
+    ],
+    "redFlagQuestionIds": ["breathing_difficulty"],
+    "yellowFlagQuestionIds": ["rash_spreading", "new_medicine", "fever"],
+    "possibleConditions": ["Skin irritation", "Allergy", "Infection or medicine reaction"],
+    "homeCare": ["Avoid a suspected irritant and do not scratch affected skin."],
+    "warningSigns": ["Face or throat swelling", "Difficulty breathing", "Rapidly spreading rash or fever"],
+    "recommendedSpecialist": "Dermatologist",
+    "recommendedDepartment": "Dermatology",
+    "medicineEducation": ["Ask a pharmacist before using allergy products, especially for children, during pregnancy, or with other medicines."]
+  },
+  {
+    "category": "eye",
+    "label": "Eye symptoms",
+    "triggerTerms": ["eye pain", "eye problem", "blurred vision", "vision loss", "red eye"],
+    "questions": [
+      { "id": "vision_change", "prompt": "Have you had sudden blurred vision or vision loss?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "eye_injury", "prompt": "Was there an eye injury or chemical splash?", "type": "single", "options": ["No", "Injury", "Chemical splash"] },
+      { "id": "eye_redness", "prompt": "Is the eye red or unusually sensitive to light?", "type": "single", "options": ["No", "Redness", "Light sensitivity", "Both"] }
+    ],
+    "redFlagQuestionIds": ["vision_change", "eye_injury"],
+    "yellowFlagQuestionIds": ["eye_redness"],
+    "possibleConditions": ["Irritation", "Infection", "Other eye conditions"],
+    "homeCare": ["Avoid rubbing the eye and seek professional advice if symptoms persist."],
+    "warningSigns": ["Sudden vision loss", "Significant eye injury or chemical exposure", "Severe eye pain"],
+    "recommendedSpecialist": "Ophthalmologist",
+    "recommendedDepartment": "Ophthalmology",
+    "medicineEducation": ["Do not use someone else's eye drops; ask an eye-care professional or pharmacist about products."]
+  },
+  {
+    "category": "ear_ent_dental",
+    "label": "Ear, nose, throat, and dental symptoms",
+    "triggerTerms": ["ear pain", "toothache", "dental pain", "tooth pain", "ear problem", "throat pain", "sinus pain"],
+    "questions": [
+      { "id": "swelling", "prompt": "Is there swelling of the face, jaw, or throat?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "fever", "prompt": "Do you have a fever?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "swallowing_breathing", "prompt": "Is swallowing or breathing difficult?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "duration", "prompt": "How long have you had this symptom?", "type": "text" }
+    ],
+    "redFlagQuestionIds": ["swallowing_breathing"],
+    "yellowFlagQuestionIds": ["swelling", "fever"],
+    "possibleConditions": ["Dental or ear infection", "Irritation", "Other ear, nose, throat, or dental causes"],
+    "homeCare": ["Arrange care with an appropriate dental or medical professional if symptoms persist."],
+    "warningSigns": ["Difficulty breathing or swallowing", "Rapidly worsening facial swelling", "Severe pain with fever"],
+    "recommendedSpecialist": "ENT specialist or dentist",
+    "recommendedDepartment": "Otolaryngology or dental care",
+    "medicineEducation": ["A pharmacist can explain general symptom-relief options; medicines do not replace assessment of a dental infection."]
+  },
+  {
+    "category": "renal_urinary",
+    "label": "Kidney and urinary symptoms",
+    "triggerTerms": ["kidney pain", "urinary infection", "urine infection", "painful urination", "blood in urine", "urinary problem"],
+    "questions": [
+      { "id": "urination_pain", "prompt": "Does it hurt or burn when you urinate?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "blood_in_urine", "prompt": "Have you noticed blood in your urine?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "fever", "prompt": "Do you have a fever or chills?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "side_pain", "prompt": "Do you have pain in your side or back?", "type": "single", "options": ["No", "Yes"] }
+    ],
+    "redFlagQuestionIds": ["fever"],
+    "yellowFlagQuestionIds": ["blood_in_urine", "side_pain"],
+    "possibleConditions": ["Urinary infection", "Kidney or urinary tract causes", "Other causes"],
+    "homeCare": ["Drink fluids as appropriate and arrange clinical assessment for urinary symptoms."],
+    "warningSigns": ["Fever with side or back pain", "Blood in urine", "Difficulty passing urine"],
+    "recommendedSpecialist": "Nephrologist or urologist",
+    "recommendedDepartment": "Nephrology or urology",
+    "medicineEducation": ["Do not use leftover antibiotics; a clinician must determine whether treatment is needed."]
+  },
+  {
+    "category": "pregnancy",
+    "label": "Pregnancy-related symptoms",
+    "triggerTerms": ["pregnancy symptoms", "pregnant", "pregnancy pain", "pregnancy bleeding"],
+    "questions": [
+      { "id": "pregnancy_weeks", "prompt": "How many weeks pregnant are you, if known?", "type": "text" },
+      { "id": "bleeding", "prompt": "Do you have vaginal bleeding?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "severe_pain", "prompt": "Do you have severe abdominal pain, faintness, or fluid loss?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "fetal_movement", "prompt": "If you usually feel movement, has it changed significantly?", "type": "single", "options": ["No", "Yes", "Not applicable"] }
+    ],
+    "redFlagQuestionIds": ["bleeding", "severe_pain"],
+    "yellowFlagQuestionIds": ["fetal_movement"],
+    "possibleConditions": ["Pregnancy-related changes", "Other causes requiring individual assessment"],
+    "homeCare": ["Contact your maternity care team for individualized guidance."],
+    "warningSigns": ["Bleeding", "Severe pain or fainting", "A significant change in fetal movement"],
+    "recommendedSpecialist": "Obstetrician-gynecologist",
+    "recommendedDepartment": "Obstetrics and gynecology",
+    "medicineEducation": ["Check with a pharmacist or maternity clinician before using any medicine during pregnancy."]
+  },
+  {
+    "category": "mental_health",
+    "label": "Stress, anxiety, and mood symptoms",
+    "triggerTerms": ["mental stress", "stress", "anxiety", "panic attack", "depression", "low mood"],
+    "questions": [
+      { "id": "immediate_safety", "prompt": "Are you in immediate danger or thinking about harming yourself or someone else?", "type": "single", "options": ["No", "Yes", "Prefer not to say"] },
+      { "id": "duration", "prompt": "How long have you been feeling this way?", "type": "text" },
+      { "id": "daily_impact", "prompt": "Is this affecting sleep, work, school, or daily activities?", "type": "single", "options": ["No", "A little", "A lot"] },
+      { "id": "support", "prompt": "Is there someone you trust whom you can contact?", "type": "single", "options": ["Yes", "No", "Not sure"] }
+    ],
+    "redFlagQuestionIds": ["immediate_safety"],
+    "yellowFlagQuestionIds": ["daily_impact", "support"],
+    "possibleConditions": ["Stress response", "Anxiety or mood concerns", "Other personal or health factors"],
+    "homeCare": ["Consider reaching out to a trusted person and a qualified mental-health professional."],
+    "warningSigns": ["Immediate risk of harm", "Feeling unable to stay safe", "A sudden severe change in mental state"],
+    "recommendedSpecialist": "Mental-health professional",
+    "recommendedDepartment": "Mental health",
+    "medicineEducation": ["Do not start or stop mental-health medicines without guidance from the prescribing clinician."]
+  },
+  {
+    "category": "metabolic_cardiovascular",
+    "label": "Blood pressure and blood sugar concerns",
+    "triggerTerms": ["high blood pressure", "low blood pressure", "blood pressure", "diabetes", "high blood sugar", "low blood sugar"],
+    "questions": [
+      { "id": "measurement", "prompt": "What reading did you measure, and when?", "type": "text" },
+      { "id": "symptoms", "prompt": "Are you having faintness, confusion, weakness, or chest discomfort?", "type": "text" },
+      { "id": "known_condition", "prompt": "Have you been diagnosed with a related condition?", "type": "single", "options": ["No", "Yes", "Not sure"] },
+      { "id": "medication_change", "prompt": "Have you missed or recently changed a prescribed medicine?", "type": "single", "options": ["No", "Yes", "Not sure"] }
+    ],
+    "redFlagQuestionIds": [],
+    "yellowFlagQuestionIds": ["symptoms", "measurement", "medication_change"],
+    "possibleConditions": ["Blood pressure variation", "Blood sugar variation", "Other causes"],
+    "homeCare": ["Record readings as directed by your clinician and do not change prescribed medicines based on this check-in."],
+    "warningSigns": ["Chest pain", "Fainting or confusion", "Severe weakness or difficulty breathing"],
+    "recommendedSpecialist": "General physician or endocrinologist",
+    "recommendedDepartment": "General medicine or endocrinology",
+    "medicineEducation": ["Take prescribed medicines only as directed by your clinician; do not adjust doses based on this information."]
+  },
+  {
+    "category": "poisoning_bite_trauma",
+    "label": "Poisoning, bites, burns, and injuries",
+    "triggerTerms": ["poisoning", "swallowed poison", "snake bite", "snakebite", "animal bite", "serious burn", "major burn", "fracture", "heavy bleeding"],
+    "questions": [
+      { "id": "immediate_danger", "prompt": "Is the person unconscious, struggling to breathe, or bleeding heavily?", "type": "single", "options": ["No", "Yes"] },
+      { "id": "event", "prompt": "What happened and when? Do not delay calling emergency services to answer.", "type": "text" },
+      { "id": "substance", "prompt": "If poisoning is possible, what substance may be involved?", "type": "text" }
+    ],
+    "redFlagQuestionIds": ["immediate_danger"],
+    "yellowFlagQuestionIds": ["event"],
+    "possibleConditions": ["Injury or exposure requiring in-person assessment"],
+    "homeCare": ["Do not induce vomiting or apply unverified treatments; contact emergency services or poison control for instructions."],
+    "warningSigns": ["Unconsciousness", "Breathing difficulty", "Heavy bleeding", "Suspected poisoning or venomous bite"],
+    "recommendedSpecialist": "Emergency medicine clinician",
+    "recommendedDepartment": "Emergency medicine",
+    "medicineEducation": ["Do not give food, drink, or medicine after suspected poisoning unless emergency professionals instruct you."]
+  },
+  {
+    "category": "general",
+    "label": "Other or unclear symptoms",
+    "triggerTerms": [],
+    "questions": [
+      { "id": "duration", "prompt": "When did this start?", "type": "text" },
+      { "id": "pain_severity", "prompt": "If there is pain, how strong is it from 1 to 10?", "type": "number" },
+      { "id": "worsening", "prompt": "Is it getting worse?", "type": "single", "options": ["No", "About the same", "Yes"] },
+      { "id": "other_symptoms", "prompt": "What other symptoms have you noticed?", "type": "text" },
+      { "id": "concern", "prompt": "What worries you most about it?", "type": "text" }
+    ],
+    "redFlagQuestionIds": [],
+    "yellowFlagQuestionIds": ["worsening", "pain_severity"],
+    "possibleConditions": ["Many causes are possible; an in-person assessment may be needed"],
+    "homeCare": ["Rest and monitor symptoms while arranging care if they persist or worsen."],
+    "warningSigns": ["Difficulty breathing", "Severe pain", "Fainting, confusion, heavy bleeding, or sudden weakness"],
+    "recommendedSpecialist": "General physician",
+    "recommendedDepartment": "General medicine",
+    "medicineEducation": ["Ask a pharmacist or clinician before using medicines for an unclear or persistent symptom."]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Paracetamol (acetaminophen)",
+    "category": "Pain and fever",
+    "uses": "Commonly used for temporary relief of mild pain and fever.",
+    "sideEffects": ["Side effects are uncommon when used as directed.", "Excessive amounts can cause severe liver damage."],
+    "warnings": ["Check cold and flu labels for the same ingredient.", "Ask a clinician or pharmacist if you have liver disease or drink heavily."],
+    "educationalOnly": true
+  },
+  {
+    "name": "Cetirizine",
+    "category": "Allergy relief",
+    "uses": "An antihistamine commonly used to relieve sneezing, itchy eyes, and a runny nose from allergies.",
+    "sideEffects": ["May cause drowsiness, dry mouth, or tiredness."],
+    "warnings": ["Avoid driving until you know how it affects you.", "Ask a clinician if pregnant, breastfeeding, or living with kidney disease."],
+    "educationalOnly": true
+  },
+  {
+    "name": "Ibuprofen",
+    "category": "Pain and inflammation",
+    "uses": "A non-steroidal anti-inflammatory medicine used for temporary pain, inflammation, and fever relief.",
+    "sideEffects": ["May cause indigestion, nausea, or stomach discomfort."],
+    "warnings": ["May not be suitable with stomach ulcers, kidney or heart conditions, some asthma, blood thinners, or during pregnancy.", "Ask a pharmacist or clinician before use."],
+    "educationalOnly": true
+  },
+  {
+    "name": "Oral rehydration salts",
+    "category": "Hydration support",
+    "uses": "A measured mixture of salts and glucose used to help replace fluids during diarrhoea or dehydration.",
+    "sideEffects": ["Usually well tolerated when mixed exactly as directed."],
+    "warnings": ["Use clean water and follow the packet instructions.", "Seek urgent care for severe dehydration, confusion, or inability to keep fluids down."],
+    "educationalOnly": true
+  }
+]

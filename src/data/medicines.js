@@ -1,0 +1,38 @@
+export const medicines = [
+  {
+    id: 1,
+    name: 'Paracetamol (acetaminophen)',
+    category: 'Pain & fever',
+    color: 'blue',
+    uses: 'Commonly used for temporary relief of mild pain and fever.',
+    sideEffects: 'Side effects are uncommon when used as directed. Excessive amounts can cause severe liver damage.',
+    warnings: 'Check cold and flu labels for the same ingredient. Ask a pharmacist or clinician if you have liver disease or drink heavily.',
+  },
+  {
+    id: 2,
+    name: 'Cetirizine',
+    category: 'Allergy relief',
+    color: 'green',
+    uses: 'An antihistamine commonly used to relieve sneezing, itchy eyes and a runny nose from allergies.',
+    sideEffects: 'May cause drowsiness, dry mouth or tiredness.',
+    warnings: 'Avoid driving until you know how it affects you. Check with a clinician if pregnant, breastfeeding, or living with kidney disease.',
+  },
+  {
+    id: 3,
+    name: 'Ibuprofen',
+    category: 'Pain & inflammation',
+    color: 'coral',
+    uses: 'A non-steroidal anti-inflammatory medicine used for temporary pain, inflammation and fever relief.',
+    sideEffects: 'May cause indigestion, nausea or stomach discomfort.',
+    warnings: 'May not be suitable with stomach ulcers, kidney or heart conditions, some asthma, blood thinners, or during pregnancy. Ask a pharmacist.',
+  },
+  {
+    id: 4,
+    name: 'Oral rehydration salts',
+    category: 'Hydration support',
+    color: 'yellow',
+    uses: 'A measured mixture of salts and glucose used to help replace fluids during diarrhoea or dehydration.',
+    sideEffects: 'Usually well tolerated when mixed exactly as directed.',
+    warnings: 'Use clean water and follow the packet instructions. Seek urgent care for severe dehydration, confusion, or inability to keep fluids down.',
+  },
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Dr. Maya Patel",
+    "specialization": "General physician",
+    "department": "General medicine",
+    "hospital": "Northstar Medical Centre",
+    "experienceYears": 12,
+    "rating": 4.9,
+    "availableToday": true,
+    "phone": "+1-555-0201",
+    "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    "name": "Dr. Aaron Chen",
+    "specialization": "Cardiologist",
+    "department": "Cardiology",
+    "hospital": "Northstar Medical Centre",
+    "experienceYears": 16,
+    "rating": 4.8,
+    "availableToday": true,
+    "phone": "+1-555-0202",
+    "imageUrl": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    "name": "Dr. Leila Morgan",
+    "specialization": "Neurologist",
+    "department": "Neurology",
+    "hospital": "Riverside Community Hospital",
+    "experienceYears": 9,
+    "rating": 4.9,
+    "availableToday": true,
+    "phone": "+1-555-0203",
+    "imageUrl": "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=85"
+  },
+  {
+    "name": "Dr. Noah Williams",
+    "specialization": "Dermatologist",
+    "department": "Dermatology",
+    "hospital": "Cedar Grove Health Clinic",
+    "experienceYears": 14,
+    "rating": 4.7,
+    "availableToday": false,
+    "phone": "+1-555-0204",
+    "imageUrl": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=85"
+  }
+]
