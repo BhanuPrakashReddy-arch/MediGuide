@@ -19,7 +19,11 @@ app.use(cors({
   origin(origin, callback) {
     const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://localhost:3000')
       .split(',').map((value) => value.trim()).filter(Boolean)
-    if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) return callback(null, true)
+    const vercelOrigins = ['VERCEL_URL', 'VERCEL_PROJECT_PRODUCTION_URL']
+      .map((key) => process.env[key])
+      .filter(Boolean)
+      .map((host) => host.startsWith('http') ? new URL(host).origin : `https://${host}`)
+    if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin) || vercelOrigins.includes(origin)) return callback(null, true)
     return callback(new ApiError(403, 'This origin is not allowed by CORS.'))
   },
   methods: ['GET', 'POST', 'OPTIONS'],
