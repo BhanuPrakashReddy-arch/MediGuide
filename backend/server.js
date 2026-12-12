@@ -45,6 +45,8 @@ app.use('/api/medicines', medicineRoutes)
 app.use(notFoundHandler)
 app.use(errorHandler)
 
+export default app
+
 export async function startServer() {
   await connectDB()
   const port = Number(process.env.PORT) || 5000
