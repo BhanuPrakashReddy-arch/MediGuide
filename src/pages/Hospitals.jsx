@@ -1,59 +1,151 @@
-import { useEffect, useMemo, useState } from 'react'
-import HospitalCard from '../components/HospitalCard.jsx'
-import { hospitals as sampleHospitals } from '../data/hospitals.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import NearbyFacilityCard from '../components/NearbyFacilityCard.jsx'
 import { apiRequest } from '../services/api.js'
 
+const TIRUPATI = { latitude: 13.6288, longitude: 79.4192 }
+
 export default function Hospitals() {
-  const [hospitals, setHospitals] = useState(sampleHospitals)
+  const [position, setPosition] = useState(TIRUPATI)
+  const [locationLabel, setLocationLabel] = useState('Finding your location…')
+  const [facilities, setFacilities] = useState([])
   const [search, setSearch] = useState('')
-  const [emergencyOnly, setEmergencyOnly] = useState(false)
-  const [openNowOnly, setOpenNowOnly] = useState(false)
-  const [ownershipType, setOwnershipType] = useState('All ownership')
-  const [dataSource, setDataSource] = useState('sample')
+  const [category, setCategory] = useState('all')
+  const [loading, setLoading] = useState(true)
+  const [locationReady, setLocationReady] = useState(false)
   const [loadError, setLoadError] = useState('')
+  const [locationError, setLocationError] = useState('')
+  const [requestingLocation, setRequestingLocation] = useState(false)
+  const locationRequested = useRef(false)
 
   useEffect(() => {
-    const controller = new AbortController()
-    apiRequest('/hospitals', { signal: controller.signal })
-      .then((response) => {
-        if (!response.hospitals?.length) return
-        setHospitals(response.hospitals.map((hospital) => {
-          const sample = sampleHospitals.find((entry) => entry.name === hospital.name)
-          return {
-            ...sample,
-            ...hospital,
-            id: hospital._id || hospital.id || hospital.name,
-            image: hospital.image || sample?.image || '',
-            distance: hospital.distance || (hospital.distanceMeters ? `${(hospital.distanceMeters / 1000).toFixed(1)} km` : sample?.distance || 'Nearby'),
-            status: hospital.open24Hours ? 'Open 24 hours' : hospital.openNow ? 'Open now' : 'Hours vary',
-            departments: hospital.departments || [],
-            emergency: Boolean(hospital.emergency),
-          }
-        }))
-        setDataSource(response.source || 'api')
-        setLoadError('')
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setLoadError('Showing the sample directory because hospital data could not be reached.')
-      })
-    return () => controller.abort()
+    if (locationRequested.current) return
+    locationRequested.current = true
+    useMyLocation()
   }, [])
 
-  const visibleHospitals = useMemo(() => hospitals.filter((hospital) => (
-    hospital.name.toLowerCase().includes(search.trim().toLowerCase()) &&
-    (!emergencyOnly || hospital.emergency) &&
-    (!openNowOnly || hospital.openNow || hospital.open24Hours) &&
-    (ownershipType === 'All ownership' || (hospital.ownershipType || 'Other') === ownershipType)
-  )), [emergencyOnly, hospitals, openNowOnly, ownershipType, search])
+  useEffect(() => {
+    if (!locationReady) return undefined
+
+    const controller = new AbortController()
+    const query = new URLSearchParams({
+      latitude: String(position.latitude),
+      longitude: String(position.longitude),
+      radius: '10000',
+    })
+    setLoading(true)
+    apiRequest(`/nearby-care?${query}`, { signal: controller.signal })
+      .then((response) => {
+        setFacilities(response.facilities || [])
+        setLoadError('')
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          setFacilities([])
+          setLoadError(error.message)
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false)
+      })
+    return () => controller.abort()
+  }, [locationReady, position])
+
+  const visibleFacilities = useMemo(() => facilities.filter((facility) => (
+    (category === 'all' || facility.category === category) &&
+    `${facility.name} ${facility.address}`.toLowerCase().includes(search.trim().toLowerCase())
+  )), [category, facilities, search])
+
+  function useMyLocation() {
+    setLocationError('')
+    if (!navigator.geolocation) {
+      setLocationError('Location access is not available in this browser. Showing Tirupati.')
+      setLocationLabel('Tirupati, Andhra Pradesh')
+      setLocationReady(true)
+      return
+    }
+
+    setRequestingLocation(true)
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setPosition({ latitude: coords.latitude, longitude: coords.longitude })
+        setLocationLabel('Your location')
+        setRequestingLocation(false)
+        setLocationReady(true)
+      },
+      (error) => {
+        const message = error.code === error.PERMISSION_DENIED
+          ? 'Location permission was denied. Showing Tirupati.'
+          : error.code === error.TIMEOUT
+            ? 'Location request timed out. Showing Tirupati.'
+            : 'Could not get your location. Showing Tirupati.'
+        setPosition(TIRUPATI)
+        setLocationLabel('Tirupati, Andhra Pradesh')
+        setLocationError(message)
+        setRequestingLocation(false)
+        setLocationReady(true)
+      },
+      { enableHighAccuracy: false, maximumAge: 300000, timeout: 10000 },
+    )
+  }
+
+  function getMapsSearchUrl(placeType) {
+    const query = `${placeType} near ${position.latitude},${position.longitude}`
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+  }
 
   return (
     <div className="page-width directory-page">
-      <div className="directory-heading"><div><div className="eyebrow eyebrow-small">LOCAL CARE, MADE EASIER</div><h1>Hospitals near you</h1><p>Explore nearby facilities, emergency services and departments.</p></div><div className="location-chip"><span aria-hidden="true">⌖</span> Central District <span aria-hidden="true">⌄</span></div></div>
-      <label className="hospital-search"><span aria-hidden="true">⌕</span><span className="sr-only">Search hospitals by name</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search hospital name" /></label>
-      <div className="directory-toolbar hospital-toolbar"><span>{visibleHospitals.length} facilities <span className="toolbar-muted">near Central District · {dataSource}</span></span><div className="hospital-filters"><label className="select-label" htmlFor="hospital-ownership">Ownership <select id="hospital-ownership" value={ownershipType} onChange={(event) => setOwnershipType(event.target.value)}><option>All ownership</option><option>Government</option><option>Private</option><option>Other</option></select></label><label className="toggle-control"><input type="checkbox" checked={emergencyOnly} onChange={(event) => setEmergencyOnly(event.target.checked)} /><span className="toggle-track" /><span>Emergency</span></label><label className="toggle-control"><input type="checkbox" checked={openNowOnly} onChange={(event) => setOpenNowOnly(event.target.checked)} /><span className="toggle-track" /><span>Open now</span></label></div></div>
-      {loadError && <p className="directory-load-note">{loadError}</p>}
-      {visibleHospitals.length ? <div className="hospital-grid">{visibleHospitals.map((hospital) => <HospitalCard key={hospital.id} hospital={hospital} />)}</div> : <p className="empty-state">No hospitals match this filter.</p>}
-      <div className="directory-note"><span className="disclaimer-mark">i</span>Distances and availability are illustrative. Call a facility directly to confirm current services.</div>
+      <div className="directory-heading">
+        <div>
+          <div className="eyebrow eyebrow-small">LOCAL CARE, MADE EASIER</div>
+          <h1>Nearby clinics, hospitals &amp; medical shops</h1>
+          <p>Find nearby care using your current location. Tirupati is shown if location access is unavailable.</p>
+        </div>
+        <div className="nearby-location-actions">
+          <div className="location-chip"><span aria-hidden="true">⌖</span> {locationLabel}</div>
+          <button className="button button-primary nearby-location-button" type="button" onClick={useMyLocation} disabled={requestingLocation}>
+            {requestingLocation ? 'Finding location…' : 'Use my location'}
+          </button>
+        </div>
+      </div>
+      <p className="nearby-privacy-note">Your location is used only for this search and is not saved by MediGuide. Results are from OpenStreetMap and may be incomplete.</p>
+      {locationError && <p className="nearby-location-error" role="status">{locationError}</p>}
+      <label className="hospital-search">
+        <span aria-hidden="true">⌕</span>
+        <span className="sr-only">Search nearby facilities</span>
+        <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search clinics, hospitals or medical shops" />
+      </label>
+      <div className="nearby-category-tabs" aria-label="Filter nearby care">
+        {[
+          ['all', 'All nearby'],
+          ['clinic', 'Clinics'],
+          ['hospital', 'Hospitals'],
+          ['pharmacy', 'Medical shops'],
+        ].map(([value, label]) => (
+          <button key={value} type="button" aria-pressed={category === value} className={category === value ? 'nearby-category-tab nearby-category-tab-active' : 'nearby-category-tab'} onClick={() => setCategory(value)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="directory-toolbar hospital-toolbar">
+        <span>{loading ? (locationReady ? 'Searching nearby…' : 'Finding your location…') : `${visibleFacilities.length} ${visibleFacilities.length === 1 ? 'place' : 'places'}`} <span className="toolbar-muted">within 10 km of {locationLabel}</span></span>
+      </div>
+      {loadError && (
+        <div className="nearby-fallback" role="alert">
+          <p>{loadError} You can still search nearby on Google Maps. Opening a map search shares these coordinates with Google.</p>
+          <div>
+            <a href={getMapsSearchUrl('clinics')} target="_blank" rel="noreferrer">Clinics <span aria-hidden="true">↗</span></a>
+            <a href={getMapsSearchUrl('hospitals')} target="_blank" rel="noreferrer">Hospitals <span aria-hidden="true">↗</span></a>
+            <a href={getMapsSearchUrl('pharmacies')} target="_blank" rel="noreferrer">Medical shops <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      )}
+      {loading ? <p className="empty-state" aria-live="polite">{locationReady ? 'Finding nearby clinics, hospitals and medical shops…' : 'Requesting your location…'}</p> : visibleFacilities.length ? (
+        <div className="nearby-facility-grid">
+          {visibleFacilities.map((facility) => <NearbyFacilityCard key={facility.id} facility={facility} />)}
+        </div>
+      ) : <p className="empty-state">{loadError ? 'Nearby results could not be loaded.' : 'No matching places found. Try another search or location.'}</p>}
+      <div className="directory-note"><span className="disclaimer-mark">i</span>Call to confirm services and opening hours.{!loadError && <> Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>.</>}</div>
     </div>
   )
 }

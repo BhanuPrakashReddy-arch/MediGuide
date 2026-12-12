@@ -16,6 +16,7 @@ Educational symptom guidance only. The API does not diagnose, prescribe, or repl
 - `POST /api/analyze`
 - `GET /api/hospitals?city=Central%20District&department=Cardiology&specialization=Cardiology&emergency=true`
 - `GET /api/hospitals/nearby?latitude=40.7412&longitude=-73.9896&radius=5000`
+- `GET /api/nearby-care?latitude=13.6288&longitude=79.4192&radius=10000` (clinics, hospitals, and pharmacies from OpenStreetMap)
 - `GET /api/doctors?hospital=Northstar&specialization=Cardiologist&rating=4.5`
 - `GET /api/doctor` is an alias for the doctors route.
 - `GET /api/medicines?search=fever&category=Pain`
@@ -53,3 +54,5 @@ For each turn, send the original profile, all previous answers keyed by question
 Responses use `stage: "questions"` with `nextQuestion` or `stage: "complete"` with an educational result. The question catalog is data-driven and unknown symptoms receive a general question path.
 
 Google Places search is enabled for `/api/hospitals/nearby` when `GOOGLE_MAPS_API_KEY` is configured. The OpenAI provider is an optional adapter in `services/openAiProvider.js`; it is not called by symptom triage, which remains deterministic and rule-based.
+
+The nearby-care directory uses the public OpenStreetMap Overpass API and includes OpenStreetMap attribution. User coordinates are used for that lookup and are not persisted by this API. Listings and opening hours may be incomplete; users should call a facility to confirm.

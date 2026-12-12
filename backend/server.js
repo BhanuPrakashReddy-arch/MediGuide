@@ -11,6 +11,7 @@ import diseaseRoutes from './routes/diseaseRoutes.js'
 import doctorRoutes from './routes/doctorRoutes.js'
 import hospitalRoutes from './routes/hospitalRoutes.js'
 import medicineRoutes from './routes/medicineRoutes.js'
+import nearbyCareRoutes from './routes/nearbyCareRoutes.js'
 
 export const app = express()
 app.disable('x-powered-by')
@@ -31,6 +32,7 @@ app.get('/api/health', (req, res) => {
 })
 app.use('/api/analyze', analyzeRoutes)
 app.use('/api/hospitals', hospitalRoutes)
+app.use('/api/nearby-care', nearbyCareRoutes)
 app.use('/api/diseases', diseaseRoutes)
 app.use('/api/admin', adminRoutes)
 app.use('/api/doctors', doctorRoutes)

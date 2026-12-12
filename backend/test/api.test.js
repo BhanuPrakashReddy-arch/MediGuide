@@ -111,6 +111,38 @@ test('directory endpoints filter sample data and never prescribe medicines', asy
   assert.equal('dosage' in medicines.medicines[0], false)
 })
 
+test('nearby care validates coordinates and returns clinics, hospitals, and pharmacies from OpenStreetMap', async () => {
+  const invalid = await fetch(`${baseUrl}/api/nearby-care?latitude=13.6`)
+  assert.equal(invalid.status, 400)
+
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async (url, options) => {
+    if (url !== 'https://overpass-api.de/api/interpreter') return originalFetch(url, options)
+    const query = new URLSearchParams(options.body).get('data')
+    assert.match(query, /hospital/)
+    assert.match(query, /clinic/)
+    assert.match(query, /pharmacy/)
+    return new Response(JSON.stringify({
+      elements: [
+        { type: 'node', id: 1, lat: 13.63, lon: 79.42, tags: { amenity: 'hospital', name: 'Tirupati General Hospital', 'addr:city': 'Tirupati' } },
+        { type: 'way', id: 2, center: { lat: 13.64, lon: 79.41 }, tags: { amenity: 'pharmacy', name: 'Tirupati Medicals', phone: '+91 877 000 0000' } },
+        { type: 'node', id: 3, lat: 13.62, lon: 79.43, tags: { healthcare: 'clinic', name: 'Tirupati Family Clinic' } },
+      ],
+    }), { status: 200 })
+  }
+
+  try {
+    const response = await fetch(`${baseUrl}/api/nearby-care?latitude=13.6288&longitude=79.4192&radius=10000`).then((result) => result.json())
+    assert.equal(response.source, 'openstreetmap')
+    assert.equal(response.count, 3)
+    assert.deepEqual(response.facilities.map(({ category }) => category), ['hospital', 'pharmacy', 'clinic'])
+    assert.equal(response.facilities[0].address, 'Tirupati')
+    assert.ok(response.facilities.every((facility) => facility.distanceMeters >= 0))
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
 test('disease search includes linked educational medicines', async () => {
   const response = await fetch(`${baseUrl}/api/diseases?search=fever`).then((result) => result.json())
   assert.ok(response.diseases.some((disease) => disease.name === 'Fever'))

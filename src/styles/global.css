@@ -240,6 +240,34 @@ h1, h2, h3 { font-family: var(--display); }
 .directory-load-note { margin: -4px 0 15px; color: #8a7950; font-size: 10px; }
 .hospital-contact-line { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; color: #758691; font-size: 9px; }
 .hospital-contact-line a { color: #3978a5; }
+.nearby-location-actions { display: flex; align-items: center; gap: 10px; }
+.nearby-location-button { min-height: 40px; padding-inline: 13px; font-size: 10px; white-space: nowrap; }
+.nearby-location-button:disabled { opacity: .7; cursor: wait; }
+.nearby-privacy-note, .nearby-location-error { margin: -22px 0 20px; color: #74838e; font-size: 10px; line-height: 1.6; }
+.nearby-location-error { margin: -10px 0 15px; color: #a44943; }
+.nearby-category-tabs { display: flex; gap: 8px; margin: 20px 0 8px; }
+.nearby-category-tab { padding: 8px 12px; border: 1px solid #dce5eb; border-radius: 5px; color: #5c7180; background: white; font-size: 10px; font-weight: 600; cursor: pointer; }
+.nearby-category-tab-active { border-color: #b8d5e9; color: var(--blue); background: #edf6fc; }
+.nearby-fallback { margin-bottom: 15px; padding: 13px; border: 1px solid #f0d7b6; border-radius: 5px; color: #806b4e; background: #fffaf2; font-size: 10px; }
+.nearby-fallback p { margin: 0 0 9px; line-height: 1.5; }
+.nearby-fallback > div { display: flex; flex-wrap: wrap; gap: 14px; }
+.nearby-fallback a { color: #3978a5; font-weight: 700; }
+.nearby-fallback a:hover { text-decoration: underline; }
+.nearby-facility-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.nearby-facility-card { display: flex; align-items: flex-start; gap: 13px; padding: 17px; border: 1px solid #e3eaf0; border-radius: 7px; background: white; }
+.nearby-facility-icon { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; color: #3478a8; background: #eaf3fb; font: 800 14px var(--display); }
+.nearby-facility-icon-pharmacy { color: #398067; background: #e9f5ef; font-size: 12px; }
+.nearby-facility-icon-clinic { color: #8a6c2d; background: #fbf4df; }
+.nearby-facility-content { min-width: 0; flex: 1; }
+.nearby-facility-meta { display: flex; justify-content: space-between; gap: 10px; color: #71818e; font-size: 9px; }
+.nearby-facility-meta span:first-child { color: #3877a0; font-weight: 700; }
+.nearby-facility-content h2 { margin: 7px 0 5px; color: #294459; font-size: 14px; line-height: 1.4; }
+.nearby-facility-content p { margin: 0; color: #778793; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.nearby-facility-content .nearby-facility-hours { margin-top: 4px; color: #8a7950; }
+.nearby-facility-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 12px; }
+.nearby-facility-actions a { color: #3978a5; font-size: 10px; font-weight: 700; }
+.nearby-facility-actions a:hover { text-decoration: underline; }
+.directory-note a { color: #3978a5; text-decoration: underline; }
 
 .admin-page { padding-top: 48px; }
 .admin-access { width: min(410px, 100%); margin: 20px auto 0; padding: 22px; border: 1px solid #e1e8ed; border-radius: 7px; background: white; }
@@ -474,6 +502,8 @@ h1, h2, h3 { font-family: var(--display); }
   .disease-medicine-main { align-items: flex-start; flex-direction: column; gap: 3px; }
   .hospital-toolbar { align-items: stretch; }
   .hospital-filters { align-items: flex-start; flex-direction: column; gap: 11px; }
+  .nearby-location-actions { align-items: flex-start; flex-direction: column; }
+  .nearby-facility-grid { grid-template-columns: 1fr; }
   .admin-toolbar { align-items: stretch; flex-direction: column; padding-bottom: 12px; }
   .admin-tabs { display: grid; grid-template-columns: 1fr; }
   .admin-tab { justify-content: space-between; }
